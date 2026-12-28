@@ -25,6 +25,9 @@ L'ancienne version Electron est archivée dans `../IrisDJ-electron` (ne plus la 
 ## Tester
 Lancer l'exe, puis via le pipe : `require('../iris-link/pipe').request('irisdj', { cmd: 'call', tool: 'get_state', args: {} })`. Outils : `load_track`, `deck_action`, `set_control`, `start_lesson`, `execute_javascript` (`window.__app` = app), `screenshot` (PNG à lire).
 
+## Un set sans fenêtre
+`rendu/` est un petit programme à part (ni Tauri ni carte son) qui compile les **mêmes fichiers** `src/audio/{core,player,dsp,wsola}.rs` et joue un set écrit d'avance : `irisdj-rendu set.json sortie.wav` (exemple : `rendu/sets/mode-avion.json`, WAV à 48 kHz cherchés à côté du fichier). Temps en mesures du set, gestes dans les unités de la table (`A.low`, `B.fader`, `fx.on`…), une seule horloge pour les deux platines. `cargo test --release --manifest-path rendu/Cargo.toml` vérifie que deux morceaux de tempos différents restent calés pendant une accélération.
+
 ## Briques partagées
 Dépend de `../iris-briques` (workspace Rust, publié sur github.com/Iris-universe/iris-briques) : `iris-decode` (`src/decode.rs` la ré-exporte), `iris-store` (`read_json`/`write_json`…), `iris-link` (pipe, manifeste, outils génériques, capture d'écran ; `src/irislink.rs` ne contient plus que ID/NOM/INSTRUCTIONS/outils). Tout outil déclaré (sauf `screenshot`) est exécuté dans la page. Modifier une brique = la modifier dans `iris-briques` (elle sert aux autres apps).
 
